@@ -1,0 +1,35 @@
+--- a/scripts/cloud_best_validation.py
++++ b/scripts/cloud_best_validation.py
+@@ -68,7 +68,12 @@
+             steps = [step for step in steps if step % 10 == 0]
+         if not steps or steps[-1] != FINAL_STEP:
+             raise ValueError(f"Final checkpoint absent for {arm}")
+-        return steps, None
++        # A clean rerun can save additional checkpoints. Match the paper's candidate set.
++        expected = read(Path(__file__).with_name("candidate_steps.json"))[arm]
++        missing = sorted(set(expected) - set(steps))
++        if missing:
++            raise ValueError(f"Missing paper candidates for {arm}: {missing}")
++        return expected, None
+     data = read(path)
+     steps = data["candidates"]
+     if (data["arm"] != arm or not steps or steps != sorted(set(steps))
+@@ -350,7 +355,7 @@
+             boot_model(run, arm, best_step, work)
+             work.rename(model)
+     exported_model(model, actor, checkpoint_world(run, arm, best_step))
+-    if arm == "m2-7b":
++    if arm == "m2-7b" and (early_replay_dir(run) / "mae-step150-vs200.json").is_file():
+         write(directory / "mae-step150-vs200.json", read(early_replay_dir(run) / "mae-step150-vs200.json"))
+     write(directory / "selected.json", {
+         "protocol": PROTOCOL, "arm": arm, "step": best_step, "model": str(model),
+@@ -398,7 +403,8 @@
+     elif args.action == "candidate":
+         identity = json.loads(args.identity)
+         cached = None
+-        if args.arm == "m2-7b" and args.step in DIAGNOSTIC_STEPS:
++        if (args.arm == "m2-7b" and args.step in DIAGNOSTIC_STEPS
++                and (run / "pipeline-source-final-eval-2048.SHA256SUMS").is_file()):
+             cached = read_replay(early_replay_dir(run) / f"step-{args.step}.json",
+                                  replay_identity(run, args.step, identity["checkpoint_files"]))
+         evaluate_candidate(run, args.arm, args.step, identity,

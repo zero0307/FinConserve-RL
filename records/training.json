@@ -1,0 +1,178 @@
+{
+  "b3-7b": {
+    "status": "Succeeded",
+    "saved_step": 350,
+    "optimization": {
+      "step": 350,
+      "metrics": {
+        "actor/pg_loss": 0.00023985825485878568,
+        "actor/grad_norm": 0.39841754734516144,
+        "timing_s/step": 648.3086503334343,
+        "train/num_gen_batches": 31.0
+      }
+    },
+    "online_validation": {
+      "step": 350,
+      "metrics": {
+        "top2_em": 0.7611814345991561,
+        "mae_pp": 2.556036770157,
+        "acvr": 0.2805907172995781,
+        "evidence_f1": 0.5457119433147143
+      }
+    }
+  },
+  "m2-3b": {
+    "status": "Succeeded",
+    "saved_step": 350,
+    "optimization": {
+      "step": 349,
+      "metrics": {
+        "actor/pg_loss": 4.602290963563204e-05,
+        "actor/grad_norm": 0.9021370746195316,
+        "timing_s/step": 558.0288451015949,
+        "train/num_gen_batches": 54.0
+      }
+    },
+    "online_validation": {
+      "step": 340,
+      "metrics": {
+        "top2_em": 0.8025316455696202,
+        "mae_pp": 2.4389458989418262,
+        "acvr": 0.0016877637130801688,
+        "evidence_f1": 0.9117227370169423
+      }
+    }
+  },
+  "a2-7b": {
+    "status": "Succeeded",
+    "saved_step": 350,
+    "optimization": {
+      "step": 350,
+      "metrics": {
+        "actor/pg_loss": -1.7679044715025937e-05,
+        "actor/grad_norm": 0.11581073701381683,
+        "timing_s/step": 730.5318761821836,
+        "train/num_gen_batches": 50.0
+      }
+    },
+    "online_validation": {
+      "step": 350,
+      "metrics": {
+        "top2_em": 0.8113924050632911,
+        "mae_pp": 2.515982820780473,
+        "acvr": 0.0,
+        "evidence_f1": 0.9183247240308056
+      }
+    }
+  },
+  "m1-7b": {
+    "status": "Stopped",
+    "saved_step": 170,
+    "optimization": {
+      "step": 172,
+      "metrics": {
+        "actor/pg_loss": 9.343045167042874e-05,
+        "actor/grad_norm": 0.9652040749788284,
+        "timing_s/step": 8321.999154947698,
+        "train/num_gen_batches": 995.0
+      }
+    },
+    "online_validation": {
+      "step": 170,
+      "metrics": {
+        "top2_em": 0.7915611814345992,
+        "mae_pp": 2.5173353593807106,
+        "acvr": 0.0,
+        "evidence_f1": 0.909200017774145
+      }
+    }
+  },
+  "m2-7b": {
+    "status": "Succeeded",
+    "saved_step": 350,
+    "optimization": {
+      "step": 350,
+      "metrics": {
+        "actor/pg_loss": 8.427504655208814e-05,
+        "actor/grad_norm": 0.23195156082510948,
+        "timing_s/step": 501.155177410692,
+        "train/num_gen_batches": 31.0
+      }
+    },
+    "online_validation": {
+      "step": 350,
+      "metrics": {
+        "top2_em": 0.8147679324894515,
+        "mae_pp": 2.44226330028002,
+        "acvr": 0.0,
+        "evidence_f1": 0.9189004525536698
+      }
+    }
+  },
+  "a1-7b": {
+    "status": "Succeeded",
+    "saved_step": 350,
+    "optimization": {
+      "step": 350,
+      "metrics": {
+        "actor/pg_loss": 9.074413148587504e-05,
+        "actor/grad_norm": 0.7445778101682663,
+        "timing_s/step": 601.1989479996264,
+        "train/num_gen_batches": 39.0
+      }
+    },
+    "online_validation": {
+      "step": 350,
+      "metrics": {
+        "top2_em": 0.8071729957805908,
+        "mae_pp": 2.227784221485366,
+        "acvr": 0.002109704641350211,
+        "evidence_f1": 0.9173378770563474
+      }
+    }
+  },
+  "m2-14b": {
+    "status": "Succeeded",
+    "saved_step": 350,
+    "optimization": {
+      "step": 350,
+      "metrics": {
+        "actor/pg_loss": 0.00014856620623504568,
+        "actor/grad_norm": 0.2634817361831665,
+        "timing_s/step": 696.6702564116567,
+        "train/num_gen_batches": 38.0
+      }
+    },
+    "online_validation": {
+      "step": 350,
+      "metrics": {
+        "top2_em": 0.8042194092827004,
+        "mae_pp": 2.647368827600788,
+        "acvr": 0.002109704641350211,
+        "evidence_f1": 0.917043920334144
+      }
+    }
+  },
+  "a2-14b": {
+    "status": "Succeeded",
+    "saved_step": 350,
+    "optimization": {
+      "step": 350,
+      "metrics": {
+        "actor/pg_loss": -2.4486746359083815e-05,
+        "actor/grad_norm": 0.08641225751489401,
+        "timing_s/step": 965.4282512664795,
+        "train/num_gen_batches": 55.0
+      }
+    },
+    "online_validation": {
+      "step": 350,
+      "metrics": {
+        "top2_em": 0.819831223628692,
+        "mae_pp": 2.4035603567460275,
+        "acvr": 0.0,
+        "evidence_f1": 0.9191485528630791
+      }
+    }
+  }
+}

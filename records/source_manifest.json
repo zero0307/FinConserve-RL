@@ -1,0 +1,314 @@
+[
+  {
+    "file": "src/__init__.py",
+    "stage": "pipeline-source-full350-eval-cap32",
+    "source": "src/__init__.py",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verified_manifest": true
+  },
+  {
+    "file": "src/eval_ipac_bootstrap.py",
+    "stage": "pipeline-source-full350-eval-cap32",
+    "source": "src/eval_ipac_bootstrap.py",
+    "original_sha256": "e9f24609b4e372cbbb9108a39519805073ecc2d3f88eaae1e20c65cc67d00e56",
+    "public_sha256": "e9f24609b4e372cbbb9108a39519805073ecc2d3f88eaae1e20c65cc67d00e56",
+    "verified_manifest": true
+  },
+  {
+    "file": "src/eval_main.py",
+    "stage": "pipeline-source-full350-eval-cap32",
+    "source": "src/eval_main.py",
+    "original_sha256": "592f1ad53a1e9acc9df809adfa1309e4c0209329d6bdb074bb52d9bf17dd4b02",
+    "public_sha256": "592f1ad53a1e9acc9df809adfa1309e4c0209329d6bdb074bb52d9bf17dd4b02",
+    "verified_manifest": true
+  },
+  {
+    "file": "src/parallel_ipac.py",
+    "stage": "pipeline-source-full350-eval-cap32",
+    "source": "src/parallel_ipac.py",
+    "original_sha256": "b6fe088f4de8c67b5dc56220238ca9da64e164474b834ec51812991e2290b957",
+    "public_sha256": "b6fe088f4de8c67b5dc56220238ca9da64e164474b834ec51812991e2290b957",
+    "verified_manifest": true
+  },
+  {
+    "file": "src/eval_external_tatqa.py",
+    "stage": "pipeline-source-full350-eval-cap32",
+    "source": "src/eval_external_tatqa.py",
+    "original_sha256": "1982779f67c0d349a54de721a6e0a1431888af691f69f2267a016563901f3656",
+    "public_sha256": "1982779f67c0d349a54de721a6e0a1431888af691f69f2267a016563901f3656",
+    "verified_manifest": true
+  },
+  {
+    "file": "src/inspect_and_build_data.py",
+    "stage": "phase1-source",
+    "source": "src/inspect_and_build_data.py",
+    "original_sha256": "bbb48fa99982ce21e50052853f466b901adb62b0a37d331f5780d1df4b71069e",
+    "public_sha256": "bbb48fa99982ce21e50052853f466b901adb62b0a37d331f5780d1df4b71069e",
+    "verified_manifest": false
+  },
+  {
+    "file": "src/baselines_cpu.py",
+    "stage": "phase1-b0-replay-source",
+    "source": "src/baselines_cpu.py",
+    "original_sha256": "548577562916e13c6516922ba71cc1c9fd1922a283a9c537dab508fa7865cd4c",
+    "public_sha256": "548577562916e13c6516922ba71cc1c9fd1922a283a9c537dab508fa7865cd4c",
+    "verified_manifest": true
+  },
+  {
+    "file": "src/train_sft_baseline.py",
+    "stage": "pipeline-source-sft-a2",
+    "source": "src/train_sft_baseline.py",
+    "original_sha256": "5e7d600ce8bfe9b6bda77da3d8a4adbed50ded1f2d6746c883a931ec38eb5f8f",
+    "public_sha256": "5e7d600ce8bfe9b6bda77da3d8a4adbed50ded1f2d6746c883a931ec38eb5f8f",
+    "verified_manifest": true
+  },
+  {
+    "file": "src/finrate_tracking.py",
+    "stage": "pipeline-source-full350-a2-finrate",
+    "source": "src/finrate_tracking.py",
+    "original_sha256": "5618268591cbd0b59ec691cb9f7e54a124ea53db2fa27c385d6542065450f80c",
+    "public_sha256": "5618268591cbd0b59ec691cb9f7e54a124ea53db2fa27c385d6542065450f80c",
+    "verified_manifest": true
+  },
+  {
+    "file": "src/ledger_reward.py",
+    "stage": "pipeline-source-fit-to350-a2",
+    "source": "src/ledger_reward.py",
+    "original_sha256": "93c622662ec24bcfa87f81b277345726bbf028d2e948cf404864bc22379652d5",
+    "public_sha256": "93c622662ec24bcfa87f81b277345726bbf028d2e948cf404864bc22379652d5",
+    "verified_manifest": true
+  },
+  {
+    "file": "src/prompts.py",
+    "stage": "pipeline-source-fit-to350-a2",
+    "source": "src/prompts.py",
+    "original_sha256": "8980d36ede0d4320316714f6b2e7cde14c2ca4c1c6cadb2f75e1bcc50e85d4e5",
+    "public_sha256": "8980d36ede0d4320316714f6b2e7cde14c2ca4c1c6cadb2f75e1bcc50e85d4e5",
+    "verified_manifest": true
+  },
+  {
+    "file": "scripts/03_train_32xh200.sh",
+    "stage": "pipeline-source-fit-to350-a2",
+    "source": "scripts/03_train_32xh200.sh",
+    "original_sha256": "017bebefc5dc111ca593bb8a519d42025e067a9510bc537e3bca191ba14fb672",
+    "public_sha256": "017bebefc5dc111ca593bb8a519d42025e067a9510bc537e3bca191ba14fb672",
+    "verified_manifest": true
+  },
+  {
+    "file": "tests/test_ledger_reward.py",
+    "stage": "pipeline-source-fit-to350-a2",
+    "source": "tests/test_ledger_reward.py",
+    "original_sha256": "45ee763c14e97edc1f43009dc1a1f9d5b4b1a2ede5e6e603a40a2e23b036aee4",
+    "public_sha256": "45ee763c14e97edc1f43009dc1a1f9d5b4b1a2ede5e6e603a40a2e23b036aee4",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/prepare/finrate_tracking.py",
+    "stage": "pipeline-source-finrate-v1",
+    "source": "src/finrate_tracking.py",
+    "original_sha256": "a43ed52773be434653d63356d598c16dab11466b1cbff2a3c4ed2fe36fdf7915",
+    "public_sha256": "a43ed52773be434653d63356d598c16dab11466b1cbff2a3c4ed2fe36fdf7915",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/report/src/audit_results.py",
+    "stage": "pipeline-source-full-bestval-step250-report",
+    "source": "src/audit_results.py",
+    "original_sha256": "ed21f07d105ef851edf4ff1b159abfe74ab6a0afa8c9d3922237e06c6bfcc719",
+    "public_sha256": "ed21f07d105ef851edf4ff1b159abfe74ab6a0afa8c9d3922237e06c6bfcc719",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/report/src/write_report.py",
+    "stage": "pipeline-source-full-bestval-step250-report",
+    "source": "src/write_report.py",
+    "original_sha256": "8bdee8ba96831c4bf9e622bf16ce5f2421d936fb5c71129015e36beae15728d3",
+    "public_sha256": "8bdee8ba96831c4bf9e622bf16ce5f2421d936fb5c71129015e36beae15728d3",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/report/src/eval_main.py",
+    "stage": "pipeline-source-full-bestval-step250-report",
+    "source": "src/eval_main.py",
+    "original_sha256": "0278c0306fb484e766165e48127327b5c917a080faf5401f86afde6e1011b40b",
+    "public_sha256": "0278c0306fb484e766165e48127327b5c917a080faf5401f86afde6e1011b40b",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/report/src/eval_ipac_bootstrap.py",
+    "stage": "pipeline-source-full-bestval-step250-report",
+    "source": "src/eval_ipac_bootstrap.py",
+    "original_sha256": "5c102317287843b453f39bc7d5ed91847469e29e1690b64a76daec3321d774fe",
+    "public_sha256": "5c102317287843b453f39bc7d5ed91847469e29e1690b64a76daec3321d774fe",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/report/src/finrate_tracking.py",
+    "stage": "pipeline-source-full-bestval-step250-report",
+    "source": "src/finrate_tracking.py",
+    "original_sha256": "26c4689f8a3a76aff2acfbc0cc1d0dcedba2cb053f944b874258c10682ad2b9c",
+    "public_sha256": "26c4689f8a3a76aff2acfbc0cc1d0dcedba2cb053f944b874258c10682ad2b9c",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/operations/scripts/cloud_training_ledger.py",
+    "stage": "pipeline-training-ledger-v1",
+    "source": "cloud_training_ledger.py",
+    "original_sha256": "76ae6c927e5d64192d42ba0b3daa6c7f8962c90e23eb4b3d7574440c9454035f",
+    "public_sha256": "76ae6c927e5d64192d42ba0b3daa6c7f8962c90e23eb4b3d7574440c9454035f",
+    "verified_manifest": false
+  },
+  {
+    "file": "cloud/operations/scripts/cloud_export_checkpoint.py",
+    "stage": "pipeline-operations-eval-seven-report-1207",
+    "source": "scripts/cloud_export_checkpoint.py",
+    "original_sha256": "1cfd70352be9a81e3d19d2a23c10ff839d12e9aadc1accacafc5c09da814d7d4",
+    "public_sha256": "1cfd70352be9a81e3d19d2a23c10ff839d12e9aadc1accacafc5c09da814d7d4",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/operations/scripts/cloud_publish_eval.py",
+    "stage": "pipeline-operations-eval-seven-report-1207",
+    "source": "scripts/cloud_publish_eval.py",
+    "original_sha256": "3b5872c859df864512813dc28d8292c11d982c371961c4ac35180d4aac67a198",
+    "public_sha256": "3b5872c859df864512813dc28d8292c11d982c371961c4ac35180d4aac67a198",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/operations/scripts/full350_eval_task.py",
+    "stage": "pipeline-operations-eval-seven-report-1207",
+    "source": "scripts/full350_eval_task.py",
+    "original_sha256": "7c7f1e6afb9301647bf3da8fb5d2b57cf2ac8f35722be5dc0236879008bae286",
+    "public_sha256": "7c7f1e6afb9301647bf3da8fb5d2b57cf2ac8f35722be5dc0236879008bae286",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/operations/scripts/full350_report.py",
+    "stage": "pipeline-operations-eval-seven-report-1207",
+    "source": "scripts/full350_report.py",
+    "original_sha256": "4e2169402f636bc86b8721d661af4cfbfb63a4ceafd32195fce4b863fab55599",
+    "public_sha256": "4e2169402f636bc86b8721d661af4cfbfb63a4ceafd32195fce4b863fab55599",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/operations/scripts/cloud_best_validation.py",
+    "stage": "pipeline-operations-eval-seven-report-1207",
+    "source": "scripts/cloud_best_validation.py",
+    "original_sha256": "89b381dfcf541d1e4152a9b5240f57386a0d0a6788aca1a5bcf44d2169f07bc4",
+    "public_sha256": "89b381dfcf541d1e4152a9b5240f57386a0d0a6788aca1a5bcf44d2169f07bc4",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/operations/scripts/study_arms.py",
+    "stage": "pipeline-operations-eval-seven-report-1207",
+    "source": "scripts/study_arms.py",
+    "original_sha256": "0ae54c02fe3e0df33b8f2f078a181717e291f88cdb6e39c03d914eb0e5acbc0b",
+    "public_sha256": "0ae54c02fe3e0df33b8f2f078a181717e291f88cdb6e39c03d914eb0e5acbc0b",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/operations/scripts/validation-inputs.json",
+    "stage": "pipeline-operations-eval-seven-report-1207",
+    "source": "scripts/validation-inputs.json",
+    "original_sha256": "5dcf6c4b6525b2216c9f6af97d4fe65d0a24acd2bbecc102093c38e7c722fff2",
+    "public_sha256": "5dcf6c4b6525b2216c9f6af97d4fe65d0a24acd2bbecc102093c38e7c722fff2",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/m1/reshard.py",
+    "stage": "preflight/m1-world32-a1",
+    "source": "reshard.py",
+    "original_sha256": "277aba247aff753e19a1aff635080dd26430ad53a4fbc31f5826987cab90e61f",
+    "public_sha256": "277aba247aff753e19a1aff635080dd26430ad53a4fbc31f5826987cab90e61f",
+    "verified_manifest": false
+  },
+  {
+    "file": "scripts/cloud_arm.sh",
+    "stage": "pipeline-source-fit-to350-a2",
+    "source": "scripts/cloud_arm.sh",
+    "original_sha256": "848d79f5bb81b5212237fbebfc1261e9af6eb21f2c6206ce1ce50ceedaa15693",
+    "public_sha256": "285059bc9685e4385df642e8fb5984ce521b913a99ee9e767b40a6feb3f0ca63",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/m1/cloud_arm.sh",
+    "stage": "pipeline-source-fit-world32-1207",
+    "source": "scripts/cloud_arm.sh",
+    "original_sha256": "96aec67ee864894ee8cd70a3dcedb9aec0d292ea3315310a6e6aeca9b76855a5",
+    "public_sha256": "7814a6c8565f0f453dd810c4f820265185839982e2fa9cb1926a0a33cec404db",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/m1/03_train_32xh200.sh",
+    "stage": "pipeline-source-fit-world32-1207",
+    "source": "scripts/03_train_32xh200.sh",
+    "original_sha256": "912e12eef7c65644ec2db0fd7ca2d3b55b37f270a97f5bb71996a89b39d79282",
+    "public_sha256": "912e12eef7c65644ec2db0fd7ca2d3b55b37f270a97f5bb71996a89b39d79282",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/initial/cloud_arm.sh",
+    "stage": "pipeline-source-v6",
+    "source": "scripts/cloud_arm.sh",
+    "original_sha256": "dc4790e1f0615e594aa5a559b554f8b30a9e129befabf6f299749fa218d3c29f",
+    "public_sha256": "fc04dd2b0e8099fdb61199cc74be74f33fda136050a0ef016bc4f8eea94bc972",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/initial/03_train_32xh200.sh",
+    "stage": "pipeline-source-v6",
+    "source": "scripts/03_train_32xh200.sh",
+    "original_sha256": "1b0d08296723a8efd7a1c9df00a3bf472077cd499efcb0de0956c73026add5e1",
+    "public_sha256": "1b0d08296723a8efd7a1c9df00a3bf472077cd499efcb0de0956c73026add5e1",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/sft/cloud_arm.sh",
+    "stage": "pipeline-source-sft-a2",
+    "source": "scripts/cloud_arm.sh",
+    "original_sha256": "644ab5c1ba23e7598f3991d730336469fad09b64e2954cc31aa2abcb737d0172",
+    "public_sha256": "aa0a1ab4004832ba50b66e748388e3e9487321baf3dbdc10af9a29b4aa6c93c8",
+    "verified_manifest": true
+  },
+  {
+    "file": "src/eval_external_finrate.py",
+    "stage": "pipeline-source-full350-eval-cap32",
+    "source": "src/eval_external_finrate.py",
+    "original_sha256": "593415ae803e43021ff871f5b5b339befbf77e2d10bf5b1c9940b1bc256f4d55",
+    "public_sha256": "593415ae803e43021ff871f5b5b339befbf77e2d10bf5b1c9940b1bc256f4d55",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/recovery/cloud_arm.sh",
+    "stage": "pipeline-source-fit-recovery-v1",
+    "source": "scripts/cloud_arm.sh",
+    "original_sha256": "51c111c18633142d42c09a9a4ef33f0ceb6f779d49fb33619b50d6c31e4a539c",
+    "public_sha256": "c55282fa57d66aba9c4b5045cb4ab216f597b2a5e892c131e9d16b0bdf14f96f",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/stage250/m1/cloud_arm.sh",
+    "stage": "pipeline-source-fit-until250-m1-7b",
+    "source": "scripts/cloud_arm.sh",
+    "original_sha256": "1e8d1840ebddb4fcd5e5172a6226d12ca9ad4533fe83c3cf997ebc288bfd19e6",
+    "public_sha256": "3e8a2bccdadb1a177c95b85fc8badcb0d4da250cbc2b836220ded8fbb494ef63",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/stage250/m1-v2/cloud_arm.sh",
+    "stage": "pipeline-source-fit-until250-m1-7b-v2",
+    "source": "scripts/cloud_arm.sh",
+    "original_sha256": "f7d1b3f30fd6056f3f39b467848c6801178353074854bd4a70b50c483150ac9c",
+    "public_sha256": "51d4ce67304ec0a9b79dc476206a742eac5cc2b02b843ddb594a5528469619e2",
+    "verified_manifest": true
+  },
+  {
+    "file": "cloud/stage250/m2/cloud_arm.sh",
+    "stage": "pipeline-source-fit-until250-m2-14b",
+    "source": "scripts/cloud_arm.sh",
+    "original_sha256": "83dc512f24e70f7825b132f060d1ea29a32a7dd522920b49573dd350b797e2c4",
+    "public_sha256": "5ca62694cddbd3c670e5d267eaa3bd2ada0b6d6df8985bd62e1bd412a8ddda69",
+    "verified_manifest": true
+  }
+]

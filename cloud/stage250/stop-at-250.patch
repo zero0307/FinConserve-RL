@@ -1,0 +1,17 @@
+--- a/recipe/dapo/dapo_ray_trainer.py
++++ b/recipe/dapo/dapo_ray_trainer.py
+@@ -114,2 +114,6 @@
+-        # add tqdm
+-        progress_bar = tqdm(total=self.total_training_steps, initial=self.global_steps, desc="Training Progress")
++        stop_at = 250
++        if not self.global_steps < stop_at <= self.total_training_steps:
++            raise ValueError(f"Cannot resume step {self.global_steps} to {stop_at}")
++        print(f"Continuing checkpoint step {self.global_steps} to step {stop_at}; "
++              f"optimizer horizon remains {self.total_training_steps}", flush=True)
++        progress_bar = tqdm(total=stop_at, initial=self.global_steps, desc="Training Progress")
+@@ -162 +166 @@
+-                is_last_step = self.global_steps >= self.total_training_steps
++                is_last_step = self.global_steps >= stop_at
+@@ -285 +289 @@
+-                                is_last_step = self.global_steps >= self.total_training_steps
++                                is_last_step = self.global_steps >= stop_at

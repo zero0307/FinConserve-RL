@@ -1,0 +1,19 @@
+{
+  "source_sha256": "9e181bd756fe7f2ab8103d8a1b75a4aeddff65b8127cee336c4e388dd3ac55b5",
+  "pairs": 27558,
+  "companies": 3317,
+  "splits": {
+    "train": {
+      "pairs": 19695,
+      "companies": 2362
+    },
+    "val": {
+      "pairs": 2371,
+      "companies": 293
+    },
+    "test": {
+      "pairs": 5492,
+      "companies": 662
+    }
+  }
+}

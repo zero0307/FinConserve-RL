@@ -1,0 +1,6 @@
+# Preserve the exact bytes of archived sources and exported CSVs on all platforms.
+* -text
+*.xlsx binary
+*.pdf binary
+*.png binary
+*.parquet binary

@@ -1,0 +1,5 @@
+# CPU replay and figure generation (Python 3.10 to 3.12)
+numpy==2.0.2
+pyarrow==25.0.1
+matplotlib==3.10.9
+openpyxl==3.1.5
