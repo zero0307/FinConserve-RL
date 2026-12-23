@@ -5,18 +5,29 @@
 ## 1. 从匿名评分复算
 
 ```bash
-git clone https://github.com/zero0307/FinConserve-RL.git
-cd FinConserve-RL
+# 在解压或克隆得到的仓库根目录中执行
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
+python -m scripts.split_ids
 python scripts/study.py check
 OPENBLAS_NUM_THREADS=1 python scripts/bootstrap.py
 python -m scripts.transfer
 python scripts/tables.py
 python scripts/curve.py
 ```
+
+分区清单与原始条款见 [DATA.md](DATA.md)。根目录的 [croissant.json](croissant.json) 用相对路径描述两个划分文件与三份完整精度结果表。建议在独立环境中运行以下校验，避免影响论文数值复算依赖。
+
+```bash
+python3.12 -m venv artifacts/venv-metadata
+artifacts/venv-metadata/bin/python -m pip install mlcroissant==1.1.1
+artifacts/venv-metadata/bin/mlcroissant validate --jsonld croissant.json
+artifacts/venv-metadata/bin/python scripts/croissant_metadata.py
+```
+
+最后一条命令逐个检查文件指纹与所有字段，并读取五个记录集。重新生成描述文件时可追加 `--write`。
 
 不要启用 Python 的 `-O`，部分校验使用断言。输出在 `artifacts/replayed/`。用 `sha256sum -c SHA256SUMS` 可以另外核对已发布文件。
 
@@ -157,6 +168,7 @@ python scripts/study.py report "$RUN"
 python scripts/training_history.py "$RUN" "$RUN/derived"
 python scripts/export_scores.py "$RUN" "$RUN/derived"
 python -m scripts.transfer --from-run "$RUN" --output "$RUN/derived/transfer_clusters.csv"
+python -m scripts.split_ids --run "$RUN"
 ```
 
 第 1 节的验证脚本始终以仓库发布的冻结结果为比较基准。新实验的输出与已发布表格分开保存。发布前已对原终测日志执行报告重建，未删节 Markdown 和 JSON 均与原件的 SHA-256 一致。公开文件去掉了案例及内部定位信息，具体差异见 [实验台账](records/README.md)。

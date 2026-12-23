@@ -1,0 +1,1100 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "FinConserve-RL",
+  "description": "Derived split identifiers and clustered evaluation statistics for financial attribution and cross-domain transfer. Source filings, QA content, predictions and model weights are excluded.",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "FinConserve-RL contributors"
+  },
+  "version": "1.0.0",
+  "datePublished": "2026-12-23",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "citeAs": "FinConserve-RL contributors (2026). FinConserve-RL split identifiers and evaluation statistics, version 1.0.0.",
+  "keywords": [
+    "tax reconciliation",
+    "financial attribution",
+    "cluster bootstrap"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "wharton_membership_csv",
+      "name": "wharton_membership_csv",
+      "description": "Adjacent fiscal years partitioned by issuer.",
+      "contentUrl": "splits/wharton.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "87d6bd45c9a0974b8fbe299b4f95ec540a67a4ab478e225083bcf36c4084ac39"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "transfer_membership_csv",
+      "name": "transfer_membership_csv",
+      "description": "Held-out numeric tracking and arithmetic questions.",
+      "contentUrl": "splits/transfer.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "042a5c5ee068396c1f46c687893a107b906189aa96150fb259cb31b42e0d0d85"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "wharton_results_csv",
+      "name": "wharton_results_csv",
+      "description": "Overall and diagnostic estimates for each model, stage and decoder.",
+      "contentUrl": "results/wharton.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "00163685802b51094195994ec25f0f2d6e104dc72eb89476ebbb63a971d8f57a"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "wharton_comparisons_csv",
+      "name": "wharton_comparisons_csv",
+      "description": "Paired differences using the same resampled companies.",
+      "contentUrl": "results/paired.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "1a3759b9138d02b73605d5223690fd456a7dfa502d305aa42177f07e1276fb1f"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "transfer_results_csv",
+      "name": "transfer_results_csv",
+      "description": "Zero-shot estimates and paired differences on external tasks.",
+      "contentUrl": "results/transfer.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "d078f5f876c9b16f6fc45719650d58b8c90c09215baee0982e2909d7985ea421"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "wharton_membership",
+      "name": "wharton_membership",
+      "description": "Adjacent fiscal years partitioned by issuer. 27,558 records.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_membership/dataset",
+          "name": "dataset",
+          "description": "Source task or dataset.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_membership_csv"
+            },
+            "extract": {
+              "column": "dataset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_membership/split",
+          "name": "split",
+          "description": "Membership in train, val, or test. External cohorts are used only for evaluation.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_membership_csv"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_membership/item_key",
+          "name": "item_key",
+          "description": "SHA-256 of the task namespace and source pair or question identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_membership_csv"
+            },
+            "extract": {
+              "column": "item_key"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_membership/cluster_key",
+          "name": "cluster_key",
+          "description": "SHA-256 group key for the issuer or, in TAT-QA, the source table.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_membership_csv"
+            },
+            "extract": {
+              "column": "cluster_key"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "transfer_membership",
+      "name": "transfer_membership",
+      "description": "Held-out numeric tracking and arithmetic questions. 827 records.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_membership/dataset",
+          "name": "dataset",
+          "description": "Source task or dataset.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_membership_csv"
+            },
+            "extract": {
+              "column": "dataset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_membership/split",
+          "name": "split",
+          "description": "Membership in train, val, or test. External cohorts are used only for evaluation.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_membership_csv"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_membership/item_key",
+          "name": "item_key",
+          "description": "SHA-256 of the task namespace and source pair or question identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_membership_csv"
+            },
+            "extract": {
+              "column": "item_key"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_membership/cluster_key",
+          "name": "cluster_key",
+          "description": "SHA-256 group key for the issuer or, in TAT-QA, the source table.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_membership_csv"
+            },
+            "extract": {
+              "column": "cluster_key"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "wharton_results",
+      "name": "wharton_results",
+      "description": "Overall and diagnostic estimates for each model, stage and decoder. 1,710 records.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/stage",
+          "name": "stage",
+          "description": "Main comparison or fixed step 250 control.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "stage"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/arm",
+          "name": "arm",
+          "description": "Model and training condition.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "arm"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/rl_step",
+          "name": "rl_step",
+          "description": "Selected RL checkpoint step, empty for other methods.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "rl_step"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/method",
+          "name": "method",
+          "description": "Deterministic, greedy, majority vote, or invariant pruning and consensus.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "method"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/N",
+          "name": "N",
+          "description": "Sample count for the stochastic decoder, empty otherwise.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "N"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/scope",
+          "name": "scope",
+          "description": "Overall or one of four overlapping diagnostics.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "scope"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/pairs",
+          "name": "pairs",
+          "description": "Count of adjacent fiscal-year pairs.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "pairs"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/companies",
+          "name": "companies",
+          "description": "Number of distinct issuers.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "companies"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/top2_em_pct",
+          "name": "top2_em_pct",
+          "description": "Ordered, signed top-two exact match in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "top2_em_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/top2_em_pct_lo95",
+          "name": "top2_em_pct_lo95",
+          "description": "Lower 95% interval endpoint for ordered, signed top-two exact match in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "top2_em_pct_lo95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/top2_em_pct_hi95",
+          "name": "top2_em_pct_hi95",
+          "description": "Upper 95% interval endpoint for ordered, signed top-two exact match in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "top2_em_pct_hi95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/mae_pp",
+          "name": "mae_pp",
+          "description": "Mean pair-level absolute error in percentage points.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "mae_pp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/mae_pp_lo95",
+          "name": "mae_pp_lo95",
+          "description": "Lower 95% interval endpoint for mean pair-level absolute error in percentage points.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "mae_pp_lo95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/mae_pp_hi95",
+          "name": "mae_pp_hi95",
+          "description": "Upper 95% interval endpoint for mean pair-level absolute error in percentage points.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "mae_pp_hi95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/acvr_pct",
+          "name": "acvr_pct",
+          "description": "Accounting constraint violation rate in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "acvr_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/acvr_pct_lo95",
+          "name": "acvr_pct_lo95",
+          "description": "Lower 95% interval endpoint for accounting constraint violation rate in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "acvr_pct_lo95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/acvr_pct_hi95",
+          "name": "acvr_pct_hi95",
+          "description": "Upper 95% interval endpoint for accounting constraint violation rate in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "acvr_pct_hi95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/evidence_f1_pct",
+          "name": "evidence_f1_pct",
+          "description": "Evidence row F1 in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "evidence_f1_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/evidence_f1_pct_lo95",
+          "name": "evidence_f1_pct_lo95",
+          "description": "Lower 95% interval endpoint for evidence row f1 in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "evidence_f1_pct_lo95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/evidence_f1_pct_hi95",
+          "name": "evidence_f1_pct_hi95",
+          "description": "Upper 95% interval endpoint for evidence row f1 in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "evidence_f1_pct_hi95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/median_ae_pp",
+          "name": "median_ae_pp",
+          "description": "Median pair-level absolute error in percentage points.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "median_ae_pp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/median_ae_pp_lo95",
+          "name": "median_ae_pp_lo95",
+          "description": "Lower 95% interval endpoint for median pair-level absolute error in percentage points.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "median_ae_pp_lo95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_results/median_ae_pp_hi95",
+          "name": "median_ae_pp_hi95",
+          "description": "Upper 95% interval endpoint for median pair-level absolute error in percentage points.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_results_csv"
+            },
+            "extract": {
+              "column": "median_ae_pp_hi95"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "wharton_comparisons",
+      "name": "wharton_comparisons",
+      "description": "Paired differences using the same resampled companies. 60 records.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/comparison",
+          "name": "comparison",
+          "description": "Left condition minus right condition.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "comparison"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/scope",
+          "name": "scope",
+          "description": "Overall or one of four overlapping diagnostics.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "scope"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/pairs",
+          "name": "pairs",
+          "description": "Count of adjacent fiscal-year pairs.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "pairs"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/companies",
+          "name": "companies",
+          "description": "Number of distinct issuers.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "companies"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/top2_em_pct",
+          "name": "top2_em_pct",
+          "description": "Ordered, signed top-two exact match in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "top2_em_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/top2_em_pct_lo95",
+          "name": "top2_em_pct_lo95",
+          "description": "Lower 95% interval endpoint for ordered, signed top-two exact match in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "top2_em_pct_lo95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/top2_em_pct_hi95",
+          "name": "top2_em_pct_hi95",
+          "description": "Upper 95% interval endpoint for ordered, signed top-two exact match in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "top2_em_pct_hi95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/mae_pp",
+          "name": "mae_pp",
+          "description": "Mean pair-level absolute error in percentage points.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "mae_pp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/mae_pp_lo95",
+          "name": "mae_pp_lo95",
+          "description": "Lower 95% interval endpoint for mean pair-level absolute error in percentage points.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "mae_pp_lo95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/mae_pp_hi95",
+          "name": "mae_pp_hi95",
+          "description": "Upper 95% interval endpoint for mean pair-level absolute error in percentage points.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "mae_pp_hi95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/acvr_pct",
+          "name": "acvr_pct",
+          "description": "Accounting constraint violation rate in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "acvr_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/acvr_pct_lo95",
+          "name": "acvr_pct_lo95",
+          "description": "Lower 95% interval endpoint for accounting constraint violation rate in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "acvr_pct_lo95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/acvr_pct_hi95",
+          "name": "acvr_pct_hi95",
+          "description": "Upper 95% interval endpoint for accounting constraint violation rate in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "acvr_pct_hi95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/evidence_f1_pct",
+          "name": "evidence_f1_pct",
+          "description": "Evidence row F1 in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "evidence_f1_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/evidence_f1_pct_lo95",
+          "name": "evidence_f1_pct_lo95",
+          "description": "Lower 95% interval endpoint for evidence row f1 in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "evidence_f1_pct_lo95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/evidence_f1_pct_hi95",
+          "name": "evidence_f1_pct_hi95",
+          "description": "Upper 95% interval endpoint for evidence row f1 in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "evidence_f1_pct_hi95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/median_ae_pp",
+          "name": "median_ae_pp",
+          "description": "Median pair-level absolute error in percentage points.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "median_ae_pp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/median_ae_pp_lo95",
+          "name": "median_ae_pp_lo95",
+          "description": "Lower 95% interval endpoint for median pair-level absolute error in percentage points.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "median_ae_pp_lo95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "wharton_comparisons/median_ae_pp_hi95",
+          "name": "median_ae_pp_hi95",
+          "description": "Upper 95% interval endpoint for median pair-level absolute error in percentage points.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "wharton_comparisons_csv"
+            },
+            "extract": {
+              "column": "median_ae_pp_hi95"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "transfer_results",
+      "name": "transfer_results",
+      "description": "Zero-shot estimates and paired differences on external tasks. 177 records.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_results/dataset",
+          "name": "dataset",
+          "description": "Source task or dataset.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_results_csv"
+            },
+            "extract": {
+              "column": "dataset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_results/protocol",
+          "name": "protocol",
+          "description": "Arithmetic accuracy or the specified Fin-RATE extraction rule.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_results_csv"
+            },
+            "extract": {
+              "column": "protocol"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_results/subset",
+          "name": "subset",
+          "description": "All eligible questions or the stratum defined by training company overlap.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_results_csv"
+            },
+            "extract": {
+              "column": "subset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_results/questions",
+          "name": "questions",
+          "description": "Number of eligible questions.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_results_csv"
+            },
+            "extract": {
+              "column": "questions"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_results/cluster",
+          "name": "cluster",
+          "description": "Resampling unit.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_results_csv"
+            },
+            "extract": {
+              "column": "cluster"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_results/clusters",
+          "name": "clusters",
+          "description": "Number of distinct resampling units.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_results_csv"
+            },
+            "extract": {
+              "column": "clusters"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_results/arm",
+          "name": "arm",
+          "description": "Model and training condition.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_results_csv"
+            },
+            "extract": {
+              "column": "arm"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_results/metric",
+          "name": "metric",
+          "description": "Scoring function used in this estimate.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_results_csv"
+            },
+            "extract": {
+              "column": "metric"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_results/subtract",
+          "name": "subtract",
+          "description": "Comparator arm for a difference, empty for a single arm.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_results_csv"
+            },
+            "extract": {
+              "column": "subtract"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_results/unit",
+          "name": "unit",
+          "description": "Percentage for an estimate or percentage points for a difference.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_results_csv"
+            },
+            "extract": {
+              "column": "unit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_results/point",
+          "name": "point",
+          "description": "Transfer estimate in the stated unit.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_results_csv"
+            },
+            "extract": {
+              "column": "point"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_results/lo95",
+          "name": "lo95",
+          "description": "Lower endpoint of the transfer 95% cluster interval.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_results_csv"
+            },
+            "extract": {
+              "column": "lo95"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "transfer_results/hi95",
+          "name": "hi95",
+          "description": "Upper endpoint of the transfer 95% cluster interval.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "transfer_results_csv"
+            },
+            "extract": {
+              "column": "hi95"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

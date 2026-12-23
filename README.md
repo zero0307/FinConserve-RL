@@ -1,5 +1,35 @@
 # FinConserve-RL
 
+## Reproducing Tables 3–7
+
+[Code license (MIT)](LICENSE) · [Derived data license (CC BY 4.0)](LICENSE-DATA.txt) · [Sources and construction](DATA.md) · [Croissant metadata](croissant.json) · [Wharton splits](splits/wharton.csv) · [Transfer cohorts](splits/transfer.csv)
+
+We use the Penn Wharton Budget Model's Corporate Effective Tax Rates release 0.1.0. We screen for consolidated, internally consistent four-quarter filings with complete reconciliations, select one filing per company-year, then pair consecutive years. The deterministic company split assigns 19,695 pairs to training, 2,371 to validation and 5,492 to testing. Evaluation also covers the Fin-RATE LT-QA numeric subset and TAT-QA arithmetic questions. [DATA.md](DATA.md) documents the upstream terms, hashed membership keys and construction steps. This repository excludes raw filings, source questions and model weights.
+
+From the extracted repository root, run the following CPU-only commands. They validate the company split and checkpoint ranking, recompute estimates and 95% confidence intervals from the released scores, rebuild the paper tables and check all seven CSV outputs. The workbook and plots are written to `artifacts/replayed/`.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python scripts/reproduce_tables.py
+```
+
+Use the table topic and column names to select the corresponding output across manuscript revisions.
+
+| Analysis | Full-precision results | Selection and interpretation |
+| --- | --- | --- |
+| Main attribution and model size | [main.csv](results/main.csv) | 16 deterministic or greedy rows. Compare M2 at 3B, 7B and 14B with both zero-shot 32B formats. `rl_step` denotes the validation selection. |
+| Ablations and paired comparisons | [paired.csv](results/paired.csv), [step250.csv](results/step250.csv) | Filter `scope=overall` for paired differences. The six fixed-step controls are separate. M1 stopped early and has no full-budget result. |
+| Diagnostic slices | [diagnostic_slices.csv](results/diagnostic_slices.csv) | 16 arms × four potentially overlapping conditions. Denominators are provided for each slice. |
+| Test-time scaling | [ipac_vs_vote.csv](results/ipac_vs_vote.csv) | Filter by `arm`, `scope` and `method`. Sort `N` numerically from 1 through 32. The first sampled response differs from greedy decoding. |
+| Zero-shot transfer | [transfer.csv](results/transfer.csv) | Filter `subset=overall` and leave `subtract` empty for single-model estimates. Use `arithmetic` for TAT-QA and `including_prose` with `all_target_facts` for the primary Fin-RATE result. Strict extraction is separate. |
+
+The [full Wharton file](results/wharton.csv) includes the main estimates, every sampling budget, all slices and the step-250 controls. The bootstrap uses 1,000 draws of whole clusters with seed 42. The cluster is an issuer for Wharton and Fin-RATE and a table for TAT-QA. The [reproduction guide](REPRODUCE.md) covers input checksums, fresh training, frozen validation selection, inference and metadata validation.
+
+## 项目与实验结果
+
 **公司有效税率为什么会在两年间变化？** 给定同一公司连续两年的税率调节表，模型为每一行分配经济类别。Ledger-PoT 将金额计算交给 Python，用原始精度汇总 10 类贡献，检查每行是否恰好出现一次、贡献之和是否与税率变化一致，再找出最主要的两个驱动因素。
 
 [复现指南](REPRODUCE.md) · [完整终测报告](results/FINAL_RESULTS_REPORT.md) · [论文工作簿](results/FinConserve-RL_paper.xlsx) · [离线网页](results/FINCONSERVE_RESULTS.html) · [实验记录](records/README.md)
